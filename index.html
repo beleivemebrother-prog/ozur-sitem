@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Özür Dilerim</title>
+  <style>
+    :root {
+      --bg1: #fff7fb;
+      --bg2: #fdf1f6;
+      --card: rgba(255, 255, 255, 0.72);
+      --text: #5b4355;
+      --title: #b56b8a;
+      --accent: #e8a8c3;
+      --accent-dark: #d889ad;
+      --soft: #f8dce8;
+      --shadow: 0 10px 30px rgba(181, 107, 138, 0.15);
+      --radius: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background:
+        radial-gradient(circle at top left, #fffafc 0%, transparent 35%),
+        radial-gradient(circle at top right, #ffeef5 0%, transparent 25%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 28px 0 60px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 30px 0;
+    }
+
+    .hero-card {
+      width: 100%;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.65);
+      box-shadow: var(--shadow);
+      border-radius: 32px;
+      padding: 40px 26px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      filter: blur(30px);
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .hero-card::before {
+      background: #ffd6e8;
+      top: -70px;
+      left: -50px;
+    }
+
+    .hero-card::after {
+      background: #f6c6de;
+      bottom: -80px;
+      right: -60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.2;
+      color: var(--title);
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      max-width: 760px;
+      margin: 0 auto 24px;
+      line-height: 1.8;
+      color: #6d5567;
+    }
+
+    .divider {
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #f1bfd4, #d889ad);
+      border-radius: 999px;
+      margin: 18px auto 26px;
+    }
+
+    .typewriter-box,
+    .section-card {
+      background: rgba(255,255,255,0.75);
+      border: 1px solid rgba(255,255,255,0.8);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      margin-top: 28px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      color: var(--title);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .section-desc {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 22px;
+      line-height: 1.75;
+      color: #755f70;
+    }
+
+    .typewriter {
+      min-height: 150px;
+      font-size: 1.08rem;
+      line-height: 1.95;
+      white-space: pre-wrap;
+      color: #644d5f;
+      text-align: left;
+      position: relative;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      animation: blink 0.8s infinite;
+      color: var(--accent-dark);
+      font-weight: bold;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .gallery-controls,
+    .music-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .custom-file-label,
+    .action-btn,
+    .final-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-file-label {
+      background: linear-gradient(135deg, #f6cadb, #efb7cf);
+      color: #6b4257;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(232, 168, 195, 0.25);
+    }
+
+    .custom-file-label:hover,
+    .action-btn:hover,
+    .final-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .action-btn {
+      background: #fff;
+      color: #8c5f76;
+      border: 1px solid #f0c7d8;
+      font-weight: 600;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 30px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+      aspect-ratio: 1 / 1;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .empty-gallery {
+      text-align: center;
+      padding: 28px 16px;
+      border: 2px dashed #efcada;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.55);
+      color: #866a7c;
+      line-height: 1.8;
+    }
+
+    .audio-box {
+      background: rgba(255,255,255,0.65);
+      border: 1px dashed #efcada;
+      border-radius: 18px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 14px;
+      border-radius: 999px;
+    }
+
+    .music-name {
+      margin-top: 12px;
+      color: #8f667a;
+      font-size: 0.96rem;
+    }
+
+    .question-box {
+      text-align: center;
+      margin-top: 34px;
+      padding: 28px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.84));
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-box h2 {
+      font-size: clamp(1.4rem, 3vw, 2.3rem);
+      color: var(--title);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .final-btn {
+      background: linear-gradient(135deg, #e9a9c3, #d98aad);
+      color: white;
+      font-weight: 800;
+      padding: 16px 28px;
+      box-shadow: 0 10px 25px rgba(217, 138, 173, 0.32);
+    }
+
+    .response-message {
+      margin-top: 20px;
+      font-size: 1.08rem;
+      color: #7a5167;
+      min-height: 32px;
+      line-height: 1.7;
+      font-weight: 600;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: floatHeart 4.5s linear forwards;
+      z-index: 9999;
+      opacity: 0.9;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(0.7);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift)) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .floating-bg-heart {
+      position: fixed;
+      color: rgba(232, 168, 195, 0.18);
+      pointer-events: none;
+      z-index: 0;
+      animation: slowFloat 9s ease-in-out infinite alternate;
+      user-select: none;
+    }
+
+    @keyframes slowFloat {
+      from {
+        transform: translateY(0px) translateX(0px) rotate(0deg);
+      }
+      to {
+        transform: translateY(-18px) translateX(10px) rotate(8deg);
+      }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #8d7081;
+      font-size: 0.95rem;
+      padding-bottom: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 28px 18px;
+        border-radius: 24px;
+      }
+
+      .typewriter-box,
+      .section-card,
+      .question-box {
+        padding: 22px 16px;
+      }
+
+      .custom-file-label,
+      .action-btn,
+      .final-btn {
+        width: 50%;
+      }
+
+      .gallery-controls,
+      .music-controls {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-bg-heart" style="top: 8%; left: 6%; font-size: 36px;">❤</div>
+  <div class="floating-bg-heart" style="top: 20%; right: 8%; font-size: 26px;">❤</div>
+  <div class="floating-bg-heart" style="top: 68%; left: 7%; font-size: 22px;">❤</div>
+  <div class="floating-bg-heart" style="top: 82%; right: 10%; font-size: 30px;">❤</div>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-content">
+          <h1>Seni 1 Yıl Boyunca Üzdüğüm İçin Özür Dilerim…</h1>
+          <div class="divider"></div>
+          <p class="subtitle">
+            Bu sayfa, kalbimden geçenleri sana en içten şekilde anlatabilmek için hazırlandı.
+            Kırdığım, üzdüğüm, eksik kaldığım her an için gerçekten çok üzgünüm.
+            Keşke zamanı geri alabilsem ama elimden gelen tek şey, hatamı samimiyetle kabul edip senden içtenlikle af dilemek.
+          </p>
+
+          <div class="typewriter-box">
+            <h2 class="section-title">Kalbimden Geçenler</h2>
+            <div class="typewriter" id="typewriter"></div>
+          </div>
+
+          <div class="section-card">
+            <h2 class="section-title">Birlikte Anılarımız</h2>
+
+
+            <div class="gallery-controls">
+              <label for="photoInput" class="custom-file-label">Fotoğraf Ekle</label>
+              <button class="action-btn" onclick="clearGallery()">Galeriyi Temizle</button>
+            </div>
+
+            <input type="file" id="photoInput" accept="image/*" multiple />
+
+
+              <div class="gallery-grid" id="galleryGrid"></div>
+                <div class="photo-card">
+                <img src="foto (1).jpeg" alt="Fotoğraf 1">
+             </div>
+             <div class="photo-card">
+                <img src="foto (2).jpeg" alt="Fotoğraf 2">
+             </div>
+             <div class="photo-card">
+              <img src="foto (3).jpeg" alt="Fotoğraf 3">
+             </div>
+             <div class="photo-card">
+              <img src="foto (4).jpeg" alt="Fotoğraf 3">
+              <div class="photo-card">
+              </div>
+                <img src="foto (5).jpeg" alt="Fotoğraf 5">
+              </div>
+              <div class="photo-card">
+                <img src="foto (6).jpeg" alt="Fotoğraf 6">
+              </div>
+              <div class="photo-card">
+                <img src="foto (7).jpeg" alt="Fotoğraf 7">
+              </div>
+              <div class="photo-card">
+                <img src="foto (8).jpeg" alt="Fotoğraf 8">
+              </div>
+              <div class="photo-card">
+                <img src="foto (9).jpeg" alt="Fotoğraf 9">
+              </div>
+              <div class="photo-card">
+                <img src="foto (10).jpeg" alt="Fotoğraf 10">
+              </div>
+            <div class="photo-card">
+                <img src="foto (11).jpeg" alt="Fotoğraf 11">
+              </div>
+              <div class="photo-card">
+                <img src="foto (12).jpeg" alt="Fotoğraf 12">
+              </div>
+              <div class="photo-card">
+                <img src="foto (13).jpeg" alt="Fotoğraf 13">
+              </div>
+              <div class="photo-card">
+                <img src="foto (14).jpeg" alt="Fotoğraf 14">
+              </div>
+              <div class="photo-card">
+                <img src="foto (15).jpeg" alt="Fotoğraf 15">
+              </div>
+              <div class="photo-card">
+                <img src="foto (16).jpeg" alt="Fotoğraf 16">
+              </div>
+              <div class="photo-card">
+                <img src="foto (17).jpeg" alt="Fotoğraf 17">
+              </div>
+              <div class="photo-card">
+                <img src="foto (18).jpeg" alt="Fotoğraf 18">
+              </div>
+              <div class="photo-card">
+                <img src="foto (19).jpeg" alt="Fotoğraf 19">
+              </div>
+              <div class="photo-card">
+                <img src="foto (20).jpeg" alt="Fotoğraf 20">
+              </div>
+              <div class="photo-card">
+                <img src="foto (21).jpeg" alt="Fotoğraf 21">
+              </div>
+              <div class="photo-card">
+                <img src="foto (22).jpeg" alt="Fotoğraf 22">
+              </div>
+              <div class="photo-card">
+                <img src="foto (23).jpeg" alt="Fotoğraf 23">
+              </div>
+              <div class="photo-card">
+                <img src="foto (24).jpeg" alt="Fotoğraf 24">
+              </div>
+              <div class="photo-card">
+                <img src="foto (25).jpeg" alt="Fotoğraf 25">
+              </div>
+              <div class="photo-card">
+                <img src="foto (26).jpeg" alt="Fotoğraf 26">
+              </div>
+              <div class="photo-card">
+                <img src="foto (27).jpeg" alt="Fotoğraf 27">
+              </div>
+              <div class="photo-card">
+                <img src="foto (28).jpeg" alt="Fotoğraf 28">
+              </div>
+              <div class="photo-card">
+                <img src="foto (29).jpeg" alt="Fotoğraf 29">
+              </div>
+              <div class="photo-card">
+                <img src="foto (30).jpeg" alt="Fotoğraf 30">
+              </div>
+              <div class="photo-card">
+                <img src="foto (31).jpeg" alt="Fotoğraf 31">
+              </div>
+              <div class="photo-card">
+                <img src="foto (32).jpeg" alt="Fotoğraf 32">
+              </div>
+              <div class="photo-card">
+                <img src="foto (33).jpeg" alt="Fotoğraf 33">
+              </div>
+              <div class="photo-card">
+                <img src="foto (34).jpeg" alt="Fotoğraf 34">
+              </div>
+              <div class="photo-card">
+                <img src="foto (35).jpeg" alt="Fotoğraf 35">
+              </div>
+              <div class="photo-card">
+                <img src="foto (36).jpeg" alt="Fotoğraf 36">
+              </div>
+              <div class="photo-card">
+                <img src="foto (37).jpeg" alt="Fotoğraf 37">
+              </div>
+              <div class="photo-card">
+                <img src="foto (38).jpeg" alt="Fotoğraf 38">
+              </div>
+              <div class="photo-card">
+                <img src="foto (39).jpeg" alt="Fotoğraf 39">
+              </div>
+              <div class="photo-card">
+                <img src="foto (40).jpeg" alt="Fotoğraf 40">
+              </div>
+              <div class="photo-card">
+                <img src="foto (41).jpeg" alt="Fotoğraf 41">
+              </div>
+              <div class="photo-card">
+                <img src="foto (42).jpeg" alt="Fotoğraf 42">
+              </div>
+              <div class="photo-card">
+                <img src="foto (43).jpeg" alt="Fotoğraf 43">
+              </div>
+              <div class="photo-card">
+                <img src="foto (44).jpeg" alt="Fotoğraf 44">
+              </div>
+              <div class="photo-card">
+                <img src="foto (45).jpeg" alt="Fotoğraf 45">
+              </div>
+              <div class="photo-card">
+                <img src="foto (46).jpeg" alt="Fotoğraf 46">
+              </div>
+              <div class="photo-card">
+                <img src="foto (47).jpeg" alt="Fotoğraf 47">
+              </div>
+              <div class="photo-card">
+                <img src="foto (48).jpeg" alt="Fotoğraf 48">
+              </div>
+              <div class="photo-card">
+                <img src="foto (49).jpeg" alt="Fotoğraf 49">
+              </div>
+              <div class="photo-card">
+                <img src="foto (50).jpeg" alt="Fotoğraf 50">
+              </div>
+              <div class="photo-card">
+                <img src="foto (51).jpeg" alt="Fotoğraf 51">
+              </div>
+              <div class="photo-card">
+                <img src="foto (52).jpeg" alt="Fotoğraf 52">
+              </div>
+              <div class="photo-card">
+                <img src="foto (53).jpeg" alt="Fotoğraf 53">
+              </div>
+              <div class="photo-card">
+                <img src="foto (54).jpeg" alt="Fotoğraf 54">
+              </div>
+              <div class="photo-card">
+                <img src="foto (55).jpeg" alt="Fotoğraf 56">
+              </div>
+              <div class="photo-card">
+                <img src="foto (56).jpeg" alt="Fotoğraf 57">
+              </div>
+              <div class="photo-card">
+                <img src="foto (58).jpeg" alt="Fotoğraf 58">
+              </div>
+              <div class="photo-card">
+                <img src="foto (59).jpeg" alt="Fotoğraf 59">
+              </div>
+            </div>
+          </div>
+
+          <div class="section-card">
+            <h2 class="section-title">Bize Özel Bir Şarkı</h2>
+            <p class="section-desc">
+              En Sevdiğin Şarkını Ekledim Balım ♥
+            </p>
+ <audio controls autoplay loop>
+    <source src="sarki.mp3" type="audio/mpeg">
+  </audio>
+
+            <input type="file" id="musicInput" accept="audio/*" />
+
+
+          <div class="question-box">
+            <h2>Beni Affeder ve benimle tekrar çıkar mısın?</h2>
+            <button class="final-btn" id="forgiveBtn">Kalbimden Gelen Cevabı Göster</button>
+            <div class="response-message" id="responseMessage"></div>
+          </div>
+
+          <footer>
+            Bazen tek bir “özür dilerim” her şeyi düzeltmez… ama gerçek sevgi, yeniden emek vermeyi bilir.
+          </footer>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const message = `Biliyorum, son 1 yıl içinde seni çok kırdım.
+Bazen farkında olarak, bazen farkında olmadan kalbini yordum.
+Bunu telafi etmek kolay değil, bunu ben de biliyorum.
+
+Ama bilmeni istediğim bir şey var:
+Sana karşı hissettiklerim hiçbir zaman sıradan değildi.
+Sen benim için hep çok özel oldun.
+
+Keşke seni üzdüğüm anların hiçbirini yaşamamış olsaydık.
+Keşke her şeyi daha doğru, daha olgun, daha sevgi dolu yapabilseydim.
+Bugün burada senden sadece bir şans değil,
+aynı zamanda seni ne kadar önemsediğimi gerçekten görmeni istiyorum.
+
+Senden içtenlikle özür diliyorum.
+Kalbini yeniden kazanabilmek için sabırla, sevgiyle ve dürüstlükle çabalamaya hazırım.`;
+
+    const typewriterElement = document.getElementById("typewriter");
+    let index = 0;
+
+    function typeWriter() {
+      if (index < message.length) {
+        const currentText = message.slice(0, index + 1);
+        typewriterElement.innerHTML = currentText + '<span class="cursor">|</span>';
+        index++;
+        setTimeout(typeWriter, 34);
+      } else {
+        typewriterElement.innerHTML = message + '<span class="cursor">|</span>';
+      }
+    }
+
+    window.addEventListener("load", () => {
+      typeWriter();
+    });
+
+    const photoInput = document.getElementById("photoInput");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const emptyGallery = document.getElementById("emptyGallery");
+
+    photoInput.addEventListener("change", function () {
+      const files = Array.from(this.files);
+
+      if (files.length > 0) {
+        emptyGallery.style.display = "none";
+      }
+
+      files.forEach(file => {
+        if (!file.type.startsWith("image/")) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const card = document.createElement("div");
+          card.className = "photo-card";
+
+          const img = document.createElement("img");
+          img.src = e.target.result;
+          img.alt = "Birlikte anı fotoğrafı";
+
+          card.appendChild(img);
+          galleryGrid.appendChild(card);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      this.value = "";
+    });
+
+    function clearGallery() {
+      galleryGrid.innerHTML = "";
+      emptyGallery.style.display = "block";
+    }
+
+    const musicInput = document.getElementById("musicInput");
+    const audioPlayer = document.getElementById("audioPlayer");
+    const musicName = document.getElementById("musicName");
+
+    musicInput.addEventListener("change", function () {
+      const file = this.files[0];
+      if (!file) return;
+
+      const musicURL = URL.createObjectURL(file);
+      audioPlayer.src = musicURL;
+      musicName.textContent = "Seçilen şarkı: " + file.name;
+    });
+
+    function clearMusic() {
+      audioPlayer.pause();
+      audioPlayer.src = "";
+      musicInput.value = "";
+      musicName.textContent = "Henüz bir şarkı seçilmedi.";
+    }
+
+    const forgiveBtn = document.getElementById("forgiveBtn");
+    const responseMessage = document.getElementById("responseMessage");
+
+    forgiveBtn.addEventListener("click", () => {
+      responseMessage.innerHTML = "Seni gerçekten seviyorum... Umarım bir gün kalbinde bana yeniden yer açarsın. 💗";
+      createHearts(28);
+    });
+
+    function createHearts(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = Math.random() > 0.5 ? "❤" : "💗";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.setProperty("--drift", (Math.random() * 120 - 60) + "px");
+          heart.style.fontSize = (18 + Math.random() * 20) + "px";
+          document.body.appendChild(heart);
+
+          setTimeout(() => {
+            heart.remove();
+          }, 4600);
+        }, i * 120);
+      }
+    }
+  </script>
+</body>
+</html>
